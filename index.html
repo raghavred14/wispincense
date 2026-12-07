@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2D1A">
 <title>Wisp Incense</title>
 <meta name="description" content="Wisp is a patented low-smoke oud incense, researched at UT Austin. The ritual stays. The smoke doesn't.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -389,6 +390,75 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 </div>
 </footer>
 
+<style>
+/* ---------- Mobile version (≤700px): its own layout, not a squeezed desktop ---------- */
+.mbar{display:none}
+@media(max-width:700px){
+body{font-size:15.5px;padding-bottom:76px}
+h2{font-size:28px}
+.section{padding:44px 0}
+.container{padding:0 18px}
+.kick{font-size:13px}
+/* header + full-screen menu */
+.nav{min-height:56px}.logo{font-size:17px}.logo .mark{width:34px;height:34px}.logo .mark img{width:24px}
+.nav-links{position:fixed;inset:56px 0 0 0;background:var(--forest);padding:24px 22px!important;gap:6px;z-index:40;overflow:auto}
+.nav-links a{font-size:22px;font-weight:700;padding:14px 8px;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0}
+.nav-links .ut-link,.nav-links .cta-link{border-radius:8px;text-align:center;margin-top:12px;border-bottom:0}
+html{scroll-padding-top:60px}
+.stage{top:56px;height:calc(100vh - 56px)}
+/* hero */
+.hero .container{padding-block:22px 34px;gap:18px}
+.hero .pic{order:-1}.hero .pic img{max-width:280px}.hero .pic small{font-size:12.5px;margin-top:8px}
+.hero .seen{gap:14px;justify-content:flex-start;margin-bottom:14px}.hero .seen span{display:none}.hero .seen img{height:26px}
+.hero h1{font-size:40px}
+.hero p.sub{font-size:16px;margin-top:12px}
+.hero .ctas{flex-direction:column;gap:10px}.hero .ctas .btn{width:100%;min-height:52px;font-size:16px}
+.hero .ctas .btn-ut{display:none}
+/* numbers */
+.metrics .container{grid-template-columns:1fr 1fr;row-gap:20px;padding-block:24px}
+.metric{border-left:0!important}.metric b{font-size:30px}.metric span{font-size:13px}
+.strip .marquee img{height:34px}.marquee{gap:36px}
+/* scroll story */
+.story{height:320vh}
+.beats{top:auto!important;bottom:64px;transform:none!important;left:18px;right:18px;width:auto}
+.beat{top:auto;bottom:0;transform:none}
+.beat h2{font-size:29px}.beat p{font-size:15px;margin-top:10px}.beat .k{font-size:12.5px;margin-bottom:6px}
+.sbox{height:36%;right:6%;left:auto;top:9%;bottom:auto;transform-origin:center}
+.hint{bottom:30px}
+/* UT + why */
+.two{gap:18px}
+.utcard .pics{grid-template-columns:1fr;grid-template-rows:240px}.utcard .pics img:nth-child(2){display:none}
+.utcard .body,.whycard .body{padding:18px}
+.utcard h2{font-size:25px}
+.utstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.utstats div{padding:10px 8px}.utstats b{font-size:21px}.utstats span{font-size:11.5px;line-height:1.3;display:block}
+.whycard .ph{height:240px}.whycard blockquote{font-size:20px}
+/* research: swipe cards */
+.rs{gap:30px;margin-top:18px}
+.steps{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 76%;scroll-snap-align:start}
+.cmp{aspect-ratio:4/3}.cmp .tag{font-size:12px;padding:4px 9px}
+/* recognized */
+.slides{aspect-ratio:4/3}.cap{padding:12px 14px;min-height:0}.cap .lg{width:76px;height:44px}.cap b{font-size:17px}.cap span{font-size:13px}
+.done h2{font-size:26px}.stats{gap:10px}.stat{padding:14px}.stat .num{font-size:26px}
+/* team: swipe */
+.members{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:22px -18px 0;padding:4px 18px 12px;scrollbar-width:none}
+.members::-webkit-scrollbar{display:none}
+.member{flex:0 0 74%;scroll-snap-align:center}
+/* future: vertical timeline */
+.timeline{grid-template-columns:1fr!important;gap:0;margin-top:22px;padding-left:8px}
+.timeline::before{display:block!important;left:30px;right:auto;top:10px;bottom:10px;width:3px;height:auto}
+.tl{display:grid;grid-template-columns:46px 1fr;column-gap:16px;padding-bottom:22px}
+.tl .dot{grid-row:span 4}.tl b{margin-top:2px}
+/* contact + footer */
+.closing .grid{gap:20px}.offer .price{font-size:30px}
+.site-footer .top{grid-template-columns:1fr 1fr;gap:20px;padding-block:36px 22px}.site-footer .top>div:first-child{grid-column:1/-1}
+/* sticky action bar */
+.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);backdrop-filter:blur(8px)}
+.mbar .btn{flex:1;min-height:50px;padding:0 10px;font-size:15px}
+}
+</style>
+<nav class="mbar" aria-label="Quick actions"><a class="btn btn-green" href="#contact">Shop · $5.50</a><a class="btn btn-ut" href="#ut">UT Research</a></nav>
 <script>
 {
 const mq=document.getElementById('marquee');mq.innerHTML+=mq.innerHTML+mq.innerHTML;mq.querySelectorAll('img').forEach((im,i)=>{if(i>3)im.alt=''});
@@ -417,10 +487,10 @@ const ro=new ResizeObserver(size);ro.observe(cv);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const progress=()=>{const r=story.getBoundingClientRect();const total=story.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,total),0,1)};
 const density=p=>p<.5?.55+p*.9:Math.max(.035,1-(p-.5)*3.8);
-const stickX=()=>W<820?W*.5:W*.54;
+const MOB=()=>W<700;const stickX=()=>MOB()?W*.3:W<820?W*.5:W*.54;const tipY=()=>MOB()?H*.16:H*(W<820?.72:.6);const baseY=()=>MOB()?H*.5:H*.97;
 const frame=()=>{if(!running)return;tt+=1;prog=progress();
 const d=density(prog);ctx.clearRect(0,0,W,H);
-const sx=stickX(),base=H*.97,tip=H*(W<820?.72:.6);
+const sx=stickX(),base=baseY(),tip=tipY();
 // spawn
 const n=RM?0:d*9;for(let i=0;i<n;i++)P.push({x:sx+(Math.random()-.5)*2,y:tip,vx:(Math.random()-.5)*.35,vy:-(.6+Math.random()*.7),r:2+Math.random()*3,l:1,s:Math.random()*6.28});
 if(P.length>900)P.splice(0,P.length-900);
@@ -432,13 +502,13 @@ P=P.filter(q=>q.l>0&&q.y>-40);
 ctx.strokeStyle='#3a2414';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,base);ctx.lineTo(sx,tip+4);ctx.stroke();
 const g=ctx.createRadialGradient(sx,tip,0,sx,tip,14);g.addColorStop(0,'rgba(255,170,80,1)');g.addColorStop(.4,'rgba(255,110,40,.6)');g.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,tip,14,0,6.283);ctx.fill();
 // tray
-ctx.fillStyle='#d9d2c3';ctx.beginPath();ctx.ellipse(sx,base,W<820?90:130,10,0,0,6.283);ctx.fill();
+ctx.fillStyle='#d9d2c3';ctx.beginPath();ctx.ellipse(sx,base,MOB()?60:W<820?90:130,MOB()?7:10,0,0,6.283);ctx.fill();
 // beats
 const x=prog*4;beats.forEach((b,i)=>{const o=clamp(1-Math.abs(x-(i+.5))*1.6,0,1);b.style.opacity=(i===3&&x>3.5)?1:(i===0&&x<.5)?1:o;b.style.pointerEvents=o>.5?'auto':'none'});
 const bp=clamp((prog-.45)/.22,0,1);sbox.style.opacity=bp;sbox.style.transform=`translateX(${(1-bp)*60}px) scale(${.85+bp*.15})`;
 meter.style.width=(prog*100)+'%';hint.style.opacity=prog<.03?1:0;
 requestAnimationFrame(frame)};
-if(RM){size();running=true;frame();running=false}else{const io2=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;size();for(let k=0;k<160;k++){const sx=stickX(),tip=H*(W<820?.72:.6);P.push({x:sx+(Math.random()-.5)*20,y:tip-k*2.2,vx:(Math.random()-.5)*.35,vy:-(.6+Math.random()*.7),r:2+k*.2,l:1-k/180,s:Math.random()*6.28})}requestAnimationFrame(frame)}else if(!v)running=false},{rootMargin:'100px'});io2.observe(story)}
+if(RM){size();running=true;frame();running=false}else{const io2=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;size();for(let k=0;k<160;k++){const sx=stickX(),tip=tipY();P.push({x:sx+(Math.random()-.5)*20,y:tip-k*2.2,vx:(Math.random()-.5)*.35,vy:-(.6+Math.random()*.7),r:2+k*.2,l:1-k/180,s:Math.random()*6.28})}requestAnimationFrame(frame)}else if(!v)running=false},{rootMargin:'100px'});io2.observe(story)}
 const rvEls=document.querySelectorAll('.section h2,.card,.metric,.member,.tl');rvEls.forEach(e=>e.classList.add('rv'));
 if('IntersectionObserver' in window&&!RM){const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}}),{threshold:.12});rvEls.forEach(e=>io3.observe(e))}else rvEls.forEach(e=>e.classList.add('in'));
 }
