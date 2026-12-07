@@ -12,10 +12,9 @@
 /* VOICE: warm, proud student venture; research-backed, for families of faith and judges.
    IDEA: textbooks4tomorrow.org's frame (glass header, hero, logo marquee, stat cards, square team cards, dark closing band) in Wisp's green, white and brown.
    PICTURE: the real Wisp box burning on its tray as the hero backdrop; UT Austin research featured first.
-   COLOUR and TYPE: forest #1F2D1A where T4T uses navy, white page, sage #f1f4e8 bands, leaf green #3F6B2A buttons, wood brown #6B4426 labels; Montserrat.
-   LAYOUT: Hero · Marquee · UT Research | Our Why · Research facts + smoke test · Recognized | What we've done · Team · Future · Closing · Footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f150c);--band:light-dark(#f1f4e8,#172012);--card:light-dark(#ffffff,#1a2416);--ink:light-dark(#1b1f17,#ecebe3);--mute:light-dark(#545a4c,#b6b5a8);--line:light-dark(#d9dccf,#2c3a28);--forest:#1F2D1A;--deep:#121a0e;--green:light-dark(#3F6B2A,#9ccc7d);--leaf:#A9D88B;--brown:light-dark(#6B4426,#d9b48c);--ut:#BF5700;--red:light-dark(#B3261E,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   COLOUR and TYPE: T4T's white-plus-one-accent balance with green in place of blue: white page, pale green bands, leaf green #3F6B2A accent, forest #1F2D1A header and bands, brown labels; Montserrat.
+   LAYOUT (substitoud.com flow): Hero split with fanned boxes · Marquee · Numbers · Problem band · UT Research | Our Why · Research facts + smoke test · Recognized | What we've done · Team · Future · Closing · Footer. */
+:root{color-scheme:light;--bg:#ffffff;--band:#f2f5ec;--card:#ffffff;--ink:#141a12;--mute:#4b5249;--line:#e1e5da;--forest:#1F2D1A;--deep:#121a0e;--green:#3F6B2A;--green2:#335a22;--leaf:#A9D88B;--brown:#6B4426;--ut:#BF5700;--red:#B3261E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Montserrat,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
@@ -36,7 +35,7 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 <body>
 
 <style>
-.site-header{position:sticky;top:0;z-index:30;background:rgba(14,22,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.site-header{position:sticky;top:0;z-index:30;background:var(--forest);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
 .nav{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px}
 .logo .mark{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.logo .mark img{width:28px;height:auto}
@@ -63,27 +62,33 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 </header>
 
 <style>
-.hero{position:relative;background:#1F2D1A;color:#fff;overflow:hidden;margin-top:-64px;padding-top:64px}
-.hero .bg{position:absolute;inset:0 0 0 auto;width:min(62%,900px);background:url(hero.jpg) center/cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1F2D1A 34%,rgba(31,45,26,.86) 52%,rgba(31,45,26,.25) 78%,rgba(31,45,26,.1));pointer-events:none}
-.hero .inner{position:relative;z-index:1;padding:clamp(80px,11vw,150px) 0 clamp(80px,10vw,130px);max-width:640px}
-.hero h1{font-size:clamp(44px,6.4vw,74px);margin-bottom:12px}
-.hero h2{font-size:clamp(22px,2.8vw,34px);font-weight:600;color:#f3f1e6}.hero h2 span{color:var(--leaf)}
-.hero p{margin-top:18px;font-size:17px;color:#e8e3d2}
-.hero .ut-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#1b1f17;border-radius:8px;padding:8px 12px;margin-bottom:22px;font-size:13.5px;font-weight:600}
-.hero .ut-badge img{height:26px;width:auto}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-@media(max-width:760px){.hero .bg{width:100%;opacity:.45}.hero::after{background:linear-gradient(180deg,rgba(31,45,26,.75),rgba(31,45,26,.9))}}
+.hero{background:linear-gradient(180deg,#ffffff 0%,#f2f5ec 100%);overflow:hidden}
+.hero .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hero .pic img{width:100%;max-width:520px;margin:0 auto;filter:drop-shadow(0 24px 30px rgba(31,45,26,.18))}
+.hero .seen{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.hero .seen span{font-size:13px;font-weight:600;color:var(--mute)}
+.hero .seen img{height:34px;width:auto}
+.hero .brand{font-weight:700;color:var(--green);font-size:15px;margin-bottom:6px}
+.hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;color:var(--forest)}
+.hero h1 span{color:var(--green)}
+.hero p.sub{margin-top:18px;font-size:18px;color:var(--mute);max-width:32em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-outline{background:#fff;color:var(--forest);border:1.5px solid var(--forest)}.btn-outline:hover{background:var(--band)}
+.hero small{display:block;margin-top:14px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero .container{grid-template-columns:1fr}.hero .pic{order:2}.hero .pic img{max-width:360px}}
 </style>
 <section class="hero" id="top">
-<div class="bg" role="img" aria-label="An open Wisp Incense box beside a burning stick on a stone tray"></div>
-<div class="container"><div class="inner">
-<a class="ut-badge" href="#ut"><img src="logo-ut.png" alt="The University of Texas at Austin">Researched in UT Austin's High School Research Academy</a>
-<h1>Wisp Incense</h1>
-<h2>The ritual stays. <span>The smoke doesn't.</span></h2>
-<p>Patented low-smoke oud incense · Made for every faith · Based in DFW</p>
-<div class="ctas"><a class="btn btn-ut" href="#ut">UT Research</a><a class="btn btn-white" href="#why">Our Why</a><a class="btn btn-green" href="#contact">Shop the Box · $5.50</a></div>
-</div></div>
+<div class="container">
+<div class="pic"><img src="hero-boxes.webp" alt="Three Wisp Incense boxes with gold crane-and-turtle art, one open to show the sticks"></div>
+<div>
+<div class="seen"><span>Researched at</span><a href="#ut"><img src="logo-ut.png" alt="The University of Texas at Austin"></a><span>Funded by</span><img src="logo-mott.png" alt="Mott Million Dollar Challenge"></div>
+<div class="brand">Wisp Incense</div>
+<h1>The ritual stays. <span>The smoke doesn't.</span></h1>
+<p class="sub">A low-smoke oud incense, patented and made from upcycled coconut shells and sustainably cultivated agarwood. Researched at UT Austin, based in DFW.</p>
+<div class="ctas"><a class="btn btn-green" href="#contact">Shop the box, $5.50</a><a class="btn btn-outline" href="#smoke">See the smoke test</a><a class="btn btn-ut" href="#ut">UT Research</a></div>
+<small>60 sticks per box · about 9¢ a stick · made for every faith</small>
+</div>
+</div>
 </section>
 
 <style>
@@ -102,23 +107,49 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 </section>
 
 <style>
+.metrics .container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:34px}
+.metric{text-align:center;padding:6px 12px;border-left:1px solid var(--line)}.metric:first-child{border-left:0}
+.metric b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;color:var(--green);line-height:1.05}
+.metric span{font-size:14px;color:var(--mute)}
+.problem{background:var(--forest);color:#fff}
+.problem .container{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,6vw,80px)}
+.problem h2{color:#fff}.problem h2 em{font-style:normal;color:#ff9a8f}
+.problem p{color:#dfe5d6;margin-top:14px}
+.pfacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pfacts div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:16px}
+.pfacts b{display:block;font-size:30px;font-weight:800;color:#ff9a8f;line-height:1}
+.pfacts span{font-size:14px;color:#dfe5d6}
+@media(max-width:820px){.metrics .container{grid-template-columns:1fr 1fr;row-gap:18px}.metric:nth-child(3){border-left:0}.problem .container{grid-template-columns:1fr}}
+</style>
+<section class="metrics" aria-label="Our numbers"><div class="container">
+<div class="metric"><b>15,000+</b><span>free sticks in DFW</span></div>
+<div class="metric"><b>15+</b><span>DFW temples</span></div>
+<div class="metric"><b>96%</b><span>less smoke</span></div>
+<div class="metric"><b>$27.6K</b><span>non-dilutive funding</span></div>
+</div></section>
+<section class="problem" aria-label="The problem"><div class="container">
+<div><h2>Traditional incense releases <em>4× more harmful emissions</em> per gram than a cigarette.</h2><p>Burned every day in sealed temples, churches, mosques and homes, that smoke adds up, and most oud still comes from endangered wild trees. Wisp releases 96% less smoke and uses only cultivated oud.</p></div>
+<div class="pfacts"><div><b>+19%</b><span>stroke-death risk for long-term home users</span></div><div><b>18×</b><span>the WHO fine-particle limit in a busy temple</span></div><div><b>80%</b><span>of wild agarwood is gone</span></div><div><b>4×</b><span>more emissions than a cigarette, per gram</span></div></div>
+</div></section>
+
+<style>
 .utcard{display:flex;flex-direction:column;border-top:6px solid var(--ut)}
-.utcard .pics{display:grid;grid-template-columns:1.3fr 1fr;gap:4px;height:300px}
-.utcard .pics img{width:100%;height:100%;object-fit:cover}
+.utcard .pics{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:300px;gap:4px;overflow:hidden}
+.utcard .pics img{width:100%;height:300px;object-fit:cover;object-position:50% 30%;display:block}
 .utcard .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px}
 .utcard .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.utcard .head img{height:40px;width:auto}
+.utcard .head img{height:44px;width:auto;display:block}
 .utstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .utstats div{background:var(--band);border-radius:8px;padding:12px}
 .utstats b{display:block;font-size:26px;font-weight:800;color:var(--ut);line-height:1.1}
 .utstats span{font-size:13px;color:var(--mute)}
 .whycard{display:flex;flex-direction:column}
-.whycard .ph{height:300px}.whycard .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.whycard .ph{height:300px;overflow:hidden}.whycard .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .whycard .body{padding:22px 24px 26px}
 .whycard blockquote{margin:0;font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.3}
 .whycard blockquote em{font-style:normal;color:var(--red)}
 .whycard p{margin-top:12px;color:var(--mute);font-size:15.5px}
-@media(max-width:520px){.utstats{grid-template-columns:1fr}.utcard .pics,.whycard .ph{height:220px}}
+@media(max-width:520px){.utstats{grid-template-columns:1fr}.utcard .pics{grid-template-rows:220px}.utcard .pics img{height:220px}.whycard .ph{height:220px}}
 </style>
 <section class="section" id="ut">
 <div class="container two">
@@ -167,14 +198,8 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 </style>
 <section class="section band" id="research" style="padding-top:clamp(44px,5vw,64px)">
 <div class="container">
-<div class="kick">What our research found</div>
-<h2 style="margin-bottom:22px">Traditional incense causes real harm.</h2>
-<div class="facts">
-<div class="card fact"><b>4×</b><span>more harmful emissions per gram than a cigarette</span></div>
-<div class="card fact"><b>+19%</b><span>higher stroke-death risk for long-term home users</span></div>
-<div class="card fact"><b>80%</b><span>of wild agarwood (oud) is gone, now critically endangered</span></div>
-<div class="card fact"><b>18×</b><span>the WHO fine-particle limit inside a busy temple</span></div>
-</div>
+<div class="kick">Our research</div>
+<h2 style="margin-bottom:6px">How Wisp is made, and how it burns</h2>
 <div class="rs">
 <div>
 <h3 style="font-size:22px;margin-bottom:12px">Our patented formula</h3>
